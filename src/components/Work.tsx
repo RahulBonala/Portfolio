@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import bestAnswerImg from '../assets/bestanswer-logo.webp';
 import byocImg from '../assets/byoc-logo.webp';
 import stepforgeImg from '../assets/stepforge-logo.svg';
+import caretakerImg from '../assets/caretaker-app.webp';
 import './Work.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -58,9 +59,27 @@ const CourseVisual = () => (
   </svg>
 );
 
-const PROJECTS = [
+const PROJECTS: {
+  index: string; meta: string; title: string; tagline: string; story: string;
+  points: string[]; stack: string[]; links: { label: string; href: string }[]; visual: React.ReactNode;
+}[] = [
   {
     index: '01',
+    meta: 'Research prototype · Voice · Healthcare',
+    title: 'Caretaker',
+    tagline: 'A voice agent that calls people through their recovery.',
+    story:
+      'Studying why older adults trust, or stop trusting, a voice agent that calls about their medication after hospital discharge. Working prototype on sample data; not yet tested with patients.',
+    points: [],
+    stack: ['Node.js', 'Express', 'Web Speech API', 'Vanilla JS'],
+    links: [
+      { label: 'Visit live site', href: 'https://caretaker-seven.vercel.app' },
+      { label: 'View the code', href: 'https://github.com/RahulBonala/Caretaker' },
+    ],
+    visual: <img src={caretakerImg} alt="Caretaker home page: a research prototype banner, the study question, and a sample dose call" loading="lazy" decoding="async" width="600" height="400" />,
+  },
+  {
+    index: '02',
     meta: 'AI Agents · Experiment',
     title: 'BYOC: SDLC Agents',
     tagline: 'What if the agency was software?',
@@ -76,7 +95,7 @@ const PROJECTS = [
     visual: <img src={byocImg} alt="BYOC, Build Your Own Company AI agents configurator" loading="lazy" decoding="async" width="600" height="400" />,
   },
   {
-    index: '02',
+    index: '03',
     meta: 'AI Product · Live',
     title: 'BestAnswersAI',
     tagline: 'Four AIs argue. You get the strongest answer.',
@@ -95,7 +114,7 @@ const PROJECTS = [
     visual: <img src={bestAnswerImg} alt="BestAnswersAI multi agent answer screen" loading="lazy" decoding="async" width="600" height="400" />,
   },
   {
-    index: '03',
+    index: '04',
     meta: 'SaaS · Live',
     title: 'Stepforge',
     tagline: 'Upload a résumé. Get a portfolio website.',
@@ -111,7 +130,7 @@ const PROJECTS = [
     visual: <img src={stepforgeImg} alt="Stepforge logo, resume to portfolio website app" loading="lazy" decoding="async" width="600" height="400" />,
   },
   {
-    index: '04',
+    index: '05',
     meta: 'Teaching · Live Sessions',
     title: 'Zero to Live',
     tagline: 'Your idea, live on the internet, in an hour.',
@@ -190,11 +209,13 @@ const Work: React.FC = () => {
                 <p className="work-tagline" data-reveal="up">{p.tagline}</p>
                 <p className="work-story" data-reveal="up">{p.story}</p>
 
-                <ul className="work-points" data-reveal-group>
-                  {p.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
+                {p.points.length > 0 && (
+                  <ul className="work-points" data-reveal-group>
+                    {p.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="work-stack" data-reveal="up">
                   {p.stack.map((s) => (

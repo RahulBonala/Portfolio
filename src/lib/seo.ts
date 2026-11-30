@@ -27,8 +27,9 @@ export const PORTFOLIO_FAQ: FaqItem[] = [
   },
   {
     q: 'What has Rahul Bonala built?',
-    a: 'BestAnswersAI, a multi agent AI answer engine, and Stepforge, a resume to portfolio and career planning app, plus BYOC and the other projects listed on this site.',
+    a: 'BestAnswersAI, a multi agent AI answer engine, and Stepforge, a resume to portfolio and career planning app, plus BYOC and the other projects listed on this site. He is also building Caretaker, a research prototype: a voice agent that calls people about their medication after hospital discharge, running on sample data and not yet tested with patients.',
     links: [
+      { label: 'Caretaker (research prototype)', href: 'https://caretaker-seven.vercel.app' },
       { label: 'BestAnswersAI', href: 'https://bestanswersai.com/' },
       { label: 'Stepforge', href: 'https://stepforge.co/' },
       { label: 'BestAnswersAI case study', href: '/work/bestanswers' },

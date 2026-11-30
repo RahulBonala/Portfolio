@@ -120,6 +120,16 @@
   margin-bottom: clamp(28px, 4vh, 44px);
 }
 
+/* One line on what's next, between the intro and the CTAs. */
+.hero-research {
+  max-width: 660px;
+  margin-top: calc(-1 * clamp(12px, 2vh, 24px));
+  margin-bottom: clamp(28px, 4vh, 44px);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
 /* ── CTAs ───────────────────────────────────────────────────── */
 .hero-ctas {
   display: flex;
