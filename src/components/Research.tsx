@@ -1,8 +1,7 @@
 import './Research.css';
 
-// Replace with the research page address once it is public. Until then the link is not shown,
-// so the live site never links to a placeholder.
-const RESEARCH_URL = '[RESEARCH_URL]';
+// The Caretaker research prototype. The link shows only when this is a full web address.
+const RESEARCH_URL = 'https://caretaker-seven.vercel.app';
 const hasResearchUrl = /^https?:\/\//.test(RESEARCH_URL);
 
 const INTERESTS = [
@@ -40,7 +39,7 @@ const Research: React.FC = () => {
             <p className="research-card-note">Selected for the Wispr Flow x Scaler India Runs on Voice finale</p>
             {hasResearchUrl && (
               <a className="research-card-link" href={RESEARCH_URL} target="_blank" rel="noopener noreferrer">
-                Read about the research
+                See the Caretaker prototype
               </a>
             )}
           </article>
