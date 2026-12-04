@@ -58,7 +58,39 @@ const CourseVisual = () => (
   </svg>
 );
 
-const PROJECTS = [
+/** Typographic card for Numigent, built only from the figures in its description. */
+const NumigentVisual = () => (
+  <svg className="work-svg course-visual" viewBox="0 0 560 400" role="img" aria-label="Numigent, an agentic cloud ERP on Tally: 7 dashboards, 14 KPIs, 52 reports">
+    <text className="cv-hour" x="280" y="112" textAnchor="middle">Numigent</text>
+    <text className="cv-hour-sub" x="280" y="146" textAnchor="middle">agentic cloud ERP on Tally</text>
+    <g>
+      <rect className="cv-pill cv-pill--accent" x="40" y="200" width="150" height="96" rx="20" />
+      <text className="cv-hour" x="115" y="248" textAnchor="middle">7</text>
+      <text className="cv-text cv-text--accent" x="115" y="278" textAnchor="middle">dashboards</text>
+      <rect className="cv-pill" x="205" y="200" width="150" height="96" rx="20" />
+      <text className="cv-hour" x="280" y="248" textAnchor="middle">14</text>
+      <text className="cv-text" x="280" y="278" textAnchor="middle">KPIs</text>
+      <rect className="cv-pill" x="370" y="200" width="150" height="96" rx="20" />
+      <text className="cv-hour" x="445" y="248" textAnchor="middle">52</text>
+      <text className="cv-text" x="445" y="278" textAnchor="middle">reports</text>
+    </g>
+    <text className="cv-hour-sub" x="280" y="344" textAnchor="middle">GST · e-invoices · e-way bills</text>
+  </svg>
+);
+
+type Project = {
+  index: string;
+  meta: string;
+  title: string;
+  tagline?: string;
+  story: string;
+  points?: string[];
+  stack?: string[];
+  links: { label: string; href: string }[];
+  visual: React.ReactNode;
+};
+
+const PROJECTS: Project[] = [
   {
     index: '01',
     meta: 'AI Agents · Experiment',
@@ -126,6 +158,15 @@ const PROJECTS = [
     links: [{ label: 'How a session works', href: '/teach' }],
     visual: <CourseVisual />,
   },
+  {
+    index: '05',
+    meta: 'Product design · Agentic ERP',
+    title: 'Numigent',
+    story:
+      'Designed the full product, an agentic cloud ERP on Tally (7 dashboards, 14 KPIs, 52 reports, GST, e-invoices, e-way bills); designed and built numigent.com.',
+    links: [{ label: 'Visit numigent.com', href: 'https://numigent.com' }],
+    visual: <NumigentVisual />,
+  },
 ];
 
 const Work: React.FC = () => {
@@ -167,10 +208,10 @@ const Work: React.FC = () => {
     <section id="work" className="section work" ref={sectionRef}>
       <div className="container">
         <div className="sec-label">
-          <em>002</em> Selected work
+          <em>003</em> Selected work
         </div>
         <h2 className="sec-title" data-reveal="up">
-          Four things<br />
+          Five things<br />
           <span className="accent-word">worth your time.</span>
         </h2>
       </div>
@@ -187,20 +228,24 @@ const Work: React.FC = () => {
               <div className="work-info">
                 <p className="work-meta" data-reveal="up">{p.meta}</p>
                 <h3 className="work-title" data-reveal="up">{p.title}</h3>
-                <p className="work-tagline" data-reveal="up">{p.tagline}</p>
+                {p.tagline && <p className="work-tagline" data-reveal="up">{p.tagline}</p>}
                 <p className="work-story" data-reveal="up">{p.story}</p>
 
-                <ul className="work-points" data-reveal-group>
-                  {p.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
+                {p.points && p.points.length > 0 && (
+                  <ul className="work-points" data-reveal-group>
+                    {p.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                )}
 
-                <div className="work-stack" data-reveal="up">
-                  {p.stack.map((s) => (
-                    <span className="work-chip" key={s}>{s}</span>
-                  ))}
-                </div>
+                {p.stack && p.stack.length > 0 && (
+                  <div className="work-stack" data-reveal="up">
+                    {p.stack.map((s) => (
+                      <span className="work-chip" key={s}>{s}</span>
+                    ))}
+                  </div>
+                )}
 
                 <div className="work-actions" data-reveal="up">
                   {p.links.map((l) =>
