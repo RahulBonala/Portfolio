@@ -1,22 +1,27 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import photo280 from '../assets/profile-headshot-280.webp';
+import photo560 from '../assets/profile-headshot-560.webp';
 import './Hero.css';
 
-gsap.registerPlugin(ScrollTrigger);
+// The first screen is about me only: who I am, what I do, proof, and what I'm doing now.
+// The proof points and roles are quoted exactly; keep them word for word.
+const PROOF = [
+  { pre: '', num: '95%', post: ' CSAT in the post-launch survey across three regions' },
+  { pre: 'full maintenance cycle about ', num: '80%', post: ' faster' },
+  { pre: '', num: '70%', post: ' fewer support requests' },
+];
 
-const FACTS: { k: string; v: string; href?: string }[] = [
-  { k: 'Now', v: 'Product Designer, AI specialist at Ginthi.ai' },
-  { k: 'Built', v: 'BestAnswersAI and Stepforge, solo' },
-  { k: 'Teaching', v: 'Zero to Live, 1:1 sessions for new builders' },
-  { k: 'Based', v: 'Bengaluru, India. Working globally.' },
-  { k: 'Channel', v: 'Pay Grade AI, daily AI news on YouTube', href: '#youtube' },
+const NOW = [
+  'Gintic.ai, AI Specialist, Product Designer and Developer (Apr 2026 to present)',
+  'Freelance Product Designer, FylFlix (WFYI Technology Pvt Ltd) (Oct 2026 to present)',
 ];
 
 const Hero: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Entrance choreography — waits for the preloader wipe on first visit
+  // A short entrance once the preloader is done. The name is never animated, so it paints at once
+  // (it is the largest paint on the page). Reduced motion shows everything at once.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -27,12 +32,9 @@ const Hero: React.FC = () => {
         played = true;
         gsap
           .timeline()
-          .fromTo('.hero-line-inner', { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 })
-          .fromTo('.hero-eyebrow', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.15)
-          .fromTo('.hero-sub', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.3)
-          .fromTo('.hero-ctas', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.4)
-          .fromTo('.hero-facts > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: 0.05 }, 0.5)
-          .fromTo('.hero-scrollhint', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
+          .fromTo('.hero-photo', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' })
+          .fromTo(['.hero-sub', '.hero-ctas'], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.25)
+          .fromTo('.hero-panel', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.4);
       };
 
       let preloaded = false;
@@ -40,26 +42,11 @@ const Hero: React.FC = () => {
         preloaded = sessionStorage.getItem('rb-preloaded') === '1';
       } catch { /* ignore */ }
 
-      if (preloaded) {
-        play();
-      } else {
+      if (preloaded) play();
+      else {
         window.addEventListener('rb:preloader-done', play, { once: true });
         setTimeout(play, 1700); // safety net if the preloader never fires
       }
-
-      // Scene-change on scroll: content drifts up and fades as About arrives
-      const hero = sectionRef.current;
-      gsap.to('.hero-content', {
-        yPercent: -10,
-        opacity: 0.3,
-        ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.to('.hero-visual', {
-        opacity: 0.35,
-        ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -67,58 +54,72 @@ const Hero: React.FC = () => {
 
   return (
     <section id="home" className="hero" ref={sectionRef} aria-label="Introduction">
-      {/* Visual layer: a still gradient + grid, nothing moving behind the copy */}
       <div className="hero-visual" aria-hidden="true">
         <div className="hero-bg-gradient" />
         <div className="hero-bg-grid" />
       </div>
 
       <div className="container hero-content">
-        <h1 className="hero-title">
-          {/* The name is part of the H1 for search, styled as the old eyebrow line. */}
-          <span className="hero-eyebrow hero-title-name">
-            <span className="hero-eyebrow-name">Rahul Bonala</span>
-          </span>
-          <span className="hero-line"><span className="hero-line-inner">Product designer <em>for</em></span></span>
-          <span className="hero-line"><span className="hero-line-inner"><em>the</em> AI era<span className="hero-dot">.</span></span></span>
-        </h1>
+        <div className="hero-intro">
+          <img
+            className="hero-photo"
+            src={photo560}
+            srcSet={`${photo280} 280w, ${photo560} 560w`}
+            sizes="(max-width: 640px) 104px, 250px"
+            alt="Sri Sai Rahul Bonala"
+            width="747"
+            height="900"
+            decoding="async"
+            fetchPriority="high"
+          />
 
-        <p className="hero-sub">
-          I&apos;m Rahul Bonala, a product designer and AI builder in Bengaluru. I design
-          AI-native products and write the code that ships them, because handoff is where
-          most good ideas quietly die. Right now that&apos;s at Ginthi.ai, where I design
-          and build an AI-powered accounts payable platform from Figma to production. On my
-          own I&apos;ve shipped BestAnswersAI, Stepforge and BYOC, and every day I break down
-          a new AI tool on my YouTube channel, Pay Grade AI.
-        </p>
+          <div className="hero-text">
+            <h1 className="hero-title">
+              <span className="hero-line"><span className="hero-line-inner">Sri Sai Rahul Bonala,</span></span>{' '}
+              <span className="hero-line"><span className="hero-line-inner hero-role">Product Designer and Developer.</span></span>
+            </h1>
 
-        <div className="hero-ctas">
-          <a href="#work" className="hero-cta-primary" data-cursor-label="View">
-            Selected work
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19" /><polyline points="19 12 12 19 5 12" />
-            </svg>
-          </a>
-          <a href="#contact" className="hero-cta-secondary">
-            Get in touch
-          </a>
-        </div>
-      </div>
+            <p className="hero-sub">I design and ship B2B and AI products, from user research to production code.</p>
 
-      <div className="hero-facts-wrap">
-        <dl className="container hero-facts">
-          {FACTS.map(({ k, v, href }) => (
-            <div className="hero-fact" key={k}>
-              <dt>{k}</dt>
-              <dd>{href ? <a className="hero-fact-link" href={href}>{v}</a> : v}</dd>
+            <div className="hero-ctas">
+              <a href="#work" className="hero-cta-primary" data-cursor-label="View">
+                See my work
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" /><polyline points="19 12 12 19 5 12" />
+                </svg>
+              </a>
+              <a href="/resume.pdf" download="Rahul_Bonala_Resume.pdf" className="hero-cta-secondary">
+                Download résumé
+              </a>
+              <a href="#contact" className="hero-cta-secondary">
+                Contact
+              </a>
             </div>
-          ))}
-        </dl>
-      </div>
+          </div>
+        </div>
 
-      <div className="hero-scrollhint" aria-hidden="true">
-        <span className="hero-scrollhint-line" />
-        Scroll
+        <div className="hero-panels">
+          <section className="hero-panel" aria-labelledby="hero-proof-h">
+            <h2 className="hero-panel-label" id="hero-proof-h">At Smiths Detection</h2>
+            <ul className="hero-proof">
+              {PROOF.map(({ pre, num, post }) => (
+                <li key={num}>
+                  {pre}<strong className="hero-proof-num">{num}</strong>{post}
+                </li>
+              ))}
+            </ul>
+            <a className="hero-panel-link" href="/work/smiths-detection#outcomes">How these were measured</a>
+          </section>
+
+          <section className="hero-panel" aria-labelledby="hero-now-h">
+            <h2 className="hero-panel-label" id="hero-now-h">Now</h2>
+            <ul className="hero-now">
+              {NOW.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
   );
