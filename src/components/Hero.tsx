@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
         gsap
           .timeline()
           .fromTo('.hero-photo', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' })
-          .fromTo(['.hero-sub', '.hero-ctas'], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.25)
+          .fromTo(['.hero-sub', '.hero-research', '.hero-ctas'], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.25)
           .fromTo('.hero-panel', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.4);
       };
 
@@ -80,6 +80,7 @@ const Hero: React.FC = () => {
             </h1>
 
             <p className="hero-sub">I design and ship B2B and AI products, from user research to production code.</p>
+            <p className="hero-research">Applying for MSc research in human factors and psychology.</p>
 
             <div className="hero-ctas">
               <a href="#work" className="hero-cta-primary" data-cursor-label="View">
