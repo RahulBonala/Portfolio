@@ -3,7 +3,15 @@ import { flushSync } from 'react-dom';
 
 export type Theme = 'dark' | 'light';
 
-const STORAGE_KEY = 'portfolio-theme';
+// A new key: the old one ('portfolio-theme') was written on every first visit with the
+// then-default 'dark', so it can't tell a real choice from a default. Only the toggle writes this.
+const STORAGE_KEY = 'rb-theme';
+
+function persist(theme: Theme) {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch { /* ignore */ }
+}
 
 function applyTheme(theme: Theme) {
   const el = document.documentElement;
@@ -12,9 +20,6 @@ function applyTheme(theme: Theme) {
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute('content', theme === 'dark' ? '#060607' : '#f7f8fb');
-  try {
-    localStorage.setItem(STORAGE_KEY, theme);
-  } catch { /* ignore */ }
 }
 
 const prefersReducedMotion = () =>
@@ -22,15 +27,15 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Dark is the default and the identity. A stored 'light' choice is applied
- * after mount — initial state stays 'dark' so client hydration matches the
- * prerendered HTML (the pre-paint script in index.html sets the attribute).
+ * Light is the default. A stored 'dark' choice is applied after mount;
+ * initial state stays 'light' so client hydration matches the prerendered
+ * HTML (the pre-paint script in index.html sets the attribute).
  *
  * Toggling cross-fades the whole document via the View Transitions API where
  * supported; otherwise a short CSS colour transition. Instant under reduced motion.
  */
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
 
   useEffect(() => {
     try {
@@ -49,6 +54,7 @@ export function useTheme() {
   const toggle = useCallback(() => {
     setThemeState((current) => {
       const next: Theme = current === 'dark' ? 'light' : 'dark';
+      persist(next);
       const doc = document as Document & {
         startViewTransition?: (cb: () => void) => unknown;
       };

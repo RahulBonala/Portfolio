@@ -14,6 +14,7 @@ import './BookCta.css';
 const BookCta: React.FC = () => {
   const { pathname } = useLocation();
   const [shown, setShown] = useState(false);
+  const [heroInView, setHeroInView] = useState(false);
 
   // Hidden on the booking flow and on /review — someone writing a review has
   // already bought, so a 'book a session' button is noise at best.
@@ -27,10 +28,36 @@ const BookCta: React.FC = () => {
     return () => clearTimeout(t);
   }, [onBookingFlow]);
 
+  // On the home page, while the hero is on screen, the header's own "Book a session"
+  // button is visible too (≥621px, where the header shows it). Two identical buttons on the
+  // first screen compete, and the floating one sat on top of the hero's text, so it steps
+  // aside until the hero scrolls away. Phones keep it: the header has no booking button there.
+  useEffect(() => {
+    if (onBookingFlow || pathname !== '/') return;
+    const hero = document.getElementById('home');
+    const wide = window.matchMedia('(min-width: 621px)');
+    if (!hero || typeof IntersectionObserver === 'undefined') return;
+    let intersecting = false;
+    const sync = () => setHeroInView(intersecting && wide.matches);
+    const io = new IntersectionObserver(([entry]) => {
+      intersecting = entry.intersectionRatio > 0.35;
+      sync();
+    }, { threshold: [0, 0.35, 1] });
+    io.observe(hero);
+    wide.addEventListener('change', sync);
+    return () => {
+      io.disconnect();
+      wide.removeEventListener('change', sync);
+      setHeroInView(false);
+    };
+  }, [onBookingFlow, pathname]);
+
   if (onBookingFlow) return null;
 
+  const visible = shown && !heroInView;
+
   return (
-    <div className={`book-cta ${shown ? 'is-shown' : ''}`}>
+    <div className={`book-cta ${visible ? 'is-shown' : ''}`} inert={!visible}>
       <span className="book-cta-tag" aria-hidden="true">{BOOKING.slotsLabel}</span>
       <Link to={BOOKING.route} className="book-cta-btn" aria-label={`Book a 1:1 session. ${BOOKING.slotsLabel}`}>
         <span className="book-cta-dot" aria-hidden="true" />

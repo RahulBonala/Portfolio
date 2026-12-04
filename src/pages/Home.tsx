@@ -23,8 +23,8 @@ const Home: React.FC = () => {
   return (
     <div ref={ref}>
       <Hero />
-      <Research />
       <About />
+      <Research />
       <Work />
       <YouTube />
       <Skills />
