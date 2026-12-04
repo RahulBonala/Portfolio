@@ -97,9 +97,9 @@ const STUDIES: Record<string, Study> = {
     outcomes: {
       intro: 'Measured outcomes from the shipped work, across the three regional teams:',
       items: [
-        { metric: '95%', label: 'CSAT across three regions', method: 'From the recurring customer-satisfaction surveys run with the regional service teams.' },
-        { metric: '80%', label: 'faster maintenance workflows', method: 'Time to complete the core service task, compared before and after the console rollout.' },
-        { metric: '70%', label: 'fewer support tickets', method: 'Drop in console-related support tickets in the period following launch and usability testing.' },
+        { metric: '95%', label: 'CSAT in the post-launch survey across three regions', method: 'From the post-launch customer-satisfaction survey run with the regional service teams.' },
+        { metric: '80%', label: 'full maintenance cycle about 80% faster', method: 'Time to complete the core service task, compared before and after the console rollout.' },
+        { metric: '70%', label: 'fewer support requests', method: 'Drop in console-related support tickets in the period following launch and usability testing.' },
       ],
     },
     redesign: [
