@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import bestAnswerImg from '../assets/bestanswer-logo.webp';
 import byocImg from '../assets/byoc-logo.webp';
-import caretakerImg from '../assets/caretaker-app.webp';
 import stepforgeImg from '../assets/stepforge-logo.svg';
 import './Work.css';
 
@@ -94,20 +93,6 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     index: '01',
-    meta: 'Research prototype · Voice · Healthcare',
-    title: 'Caretaker',
-    tagline: 'A voice agent that calls people through their recovery.',
-    story:
-      'Studying why older adults trust, or stop trusting, a voice agent that calls about their medication after hospital discharge. Working prototype on sample data; not yet tested with patients.',
-    stack: ['Node.js', 'Express', 'Web Speech API', 'Vanilla JS'],
-    links: [
-      { label: 'Visit live site', href: 'https://caretaker-seven.vercel.app' },
-      { label: 'View the code', href: 'https://github.com/RahulBonala/Caretaker' },
-    ],
-    visual: <img src={caretakerImg} alt="Caretaker home page: a research prototype banner, the study question, and a sample dose call" loading="lazy" decoding="async" width="600" height="400" />,
-  },
-  {
-    index: '02',
     meta: 'AI Agents · Experiment',
     title: 'BYOC: SDLC Agents',
     tagline: 'What if the agency was software?',
@@ -123,7 +108,7 @@ const PROJECTS: Project[] = [
     visual: <img src={byocImg} alt="BYOC, Build Your Own Company AI agents configurator" loading="lazy" decoding="async" width="600" height="400" />,
   },
   {
-    index: '03',
+    index: '02',
     meta: 'AI Product · Live',
     title: 'BestAnswersAI',
     tagline: 'Four AIs argue. You get the strongest answer.',
@@ -142,7 +127,7 @@ const PROJECTS: Project[] = [
     visual: <img src={bestAnswerImg} alt="BestAnswersAI multi agent answer screen" loading="lazy" decoding="async" width="600" height="400" />,
   },
   {
-    index: '04',
+    index: '03',
     meta: 'SaaS · Live',
     title: 'Stepforge',
     tagline: 'Upload a résumé. Get a portfolio website.',
@@ -158,7 +143,7 @@ const PROJECTS: Project[] = [
     visual: <img src={stepforgeImg} alt="Stepforge logo, resume to portfolio website app" loading="lazy" decoding="async" width="600" height="400" />,
   },
   {
-    index: '05',
+    index: '04',
     meta: 'Teaching · Live Sessions',
     title: 'Zero to Live',
     tagline: 'Your idea, live on the internet, in an hour.',
@@ -174,7 +159,7 @@ const PROJECTS: Project[] = [
     visual: <CourseVisual />,
   },
   {
-    index: '06',
+    index: '05',
     meta: 'Product design · Agentic ERP',
     title: 'Numigent',
     story:
@@ -226,7 +211,7 @@ const Work: React.FC = () => {
           <em>003</em> Selected work
         </div>
         <h2 className="sec-title" data-reveal="up">
-          Six things<br />
+          Five things<br />
           <span className="accent-word">worth your time.</span>
         </h2>
       </div>
