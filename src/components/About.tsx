@@ -7,19 +7,19 @@ import './About.css';
 const NUMBERS = [
   {
     value: '95%',
-    label: 'CSAT across three regions',
+    label: 'CSAT in the post-launch survey across three regions',
     href: '/work/smiths-detection#outcomes',
     context: 'See how this was measured in the Smiths Detection case study',
   },
   {
     value: '80%',
-    label: 'faster maintenance workflows',
+    label: 'full maintenance cycle about 80% faster',
     href: '/work/smiths-detection#outcomes',
     context: 'See how this was measured in the Smiths Detection case study',
   },
   {
     value: '70%',
-    label: 'fewer support tickets',
+    label: 'fewer support requests',
     href: '/work/smiths-detection#outcomes',
     context: 'See how this was measured in the Smiths Detection case study',
   },
@@ -27,10 +27,16 @@ const NUMBERS = [
 
 const TIMELINE = [
   {
-    period: 'Now',
-    role: 'Product Designer, AI specialist (UI/UX)',
-    org: 'Ginthi.ai',
-    note: 'I own design and front-end build for Ginthi’s web platform, taking features from concept through interface to shipped React, and building the AI tooling that lets a small team move quickly. Designing and developing the same surface means there’s no handoff to lose intent in.',
+    period: 'Apr 2026 to present',
+    role: 'AI Specialist, Product Designer and Developer',
+    org: 'Gintic.ai',
+    note: 'I own design and front-end build for Gintic’s web platform, taking features from concept through interface to shipped React, and building the AI tooling that lets a small team move quickly. Designing and developing the same surface means there’s no handoff to lose intent in.',
+  },
+  {
+    period: 'Oct 2026 to present',
+    role: 'Freelance Product Designer',
+    org: 'FylFlix (WFYI Technology Pvt Ltd)',
+    note: '',
   },
   {
     period: '2023 to 2026',
@@ -40,9 +46,9 @@ const TIMELINE = [
   },
   {
     period: '2019 to 2023',
-    role: 'B.Tech, Electronics & Instrumentation',
+    role: 'B.Tech, Electronics and Instrumentation Engineering',
     org: 'SASTRA University',
-    note: 'Robotics and IoT on Raspberry Pi, OpenCV, and embedded C. Systems thinking that still shapes how I build.',
+    note: 'CGPA 7.91/10. Robotics and IoT on Raspberry Pi, OpenCV, and embedded C. Systems thinking that still shapes how I build.',
   },
 ];
 
@@ -51,7 +57,7 @@ const About: React.FC = () => {
     <section id="about" className="section about">
       <div className="container">
         <div className="sec-label">
-          <em>001</em> About
+          <em>002</em> About
         </div>
 
         <h2 className="about-statement" data-reveal="up">
@@ -71,7 +77,7 @@ const About: React.FC = () => {
             </p>
             <p>
               That habit compounded. Today I&apos;m the product designer and AI
-              specialist at Ginthi.ai, designing and developing a live platform with
+              specialist at Gintic.ai, designing and developing a live platform with
               production traffic flowing the whole time. Nights and weekends, I build
               with AI: BestAnswersAI puts four models in a room and makes them argue
               before you get an answer.
@@ -120,7 +126,7 @@ const About: React.FC = () => {
               <div>
                 <h3 className="about-tl-role">{role}</h3>
                 <p className="about-tl-org">{org}</p>
-                <p className="about-tl-note">{note}</p>
+                {note && <p className="about-tl-note">{note}</p>}
               </div>
             </li>
           ))}
