@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import profileImg from '../assets/profile-headshot.jpg';
+import photo280 from '../assets/profile-headshot-280.webp';
+import photo560 from '../assets/profile-headshot-560.webp';
 import './About.css';
 
 // Every performance metric links to the case-study section that proves it.
@@ -92,7 +94,11 @@ const About: React.FC = () => {
 
           <figure className="about-photo" data-reveal="scale">
             <img
-              src={profileImg}
+              src={photo560}
+              // Shown at 300px (340px on wide screens): phones get the 560w
+              // WebP; only 2x desktops reach the full JPEG.
+              srcSet={`${photo280} 280w, ${photo560} 560w, ${profileImg} 747w`}
+              sizes="(max-width: 1023px) 300px, 340px"
               alt="Sri Sai Rahul Bonala, Product Designer and Developer"
               loading="lazy"
               decoding="async"
