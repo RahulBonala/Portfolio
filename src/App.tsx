@@ -15,6 +15,7 @@ import Teach from './pages/Teach';
 import Review from './pages/Review';
 import StepforgeStudy from './pages/StepforgeStudy';
 import AiAgents from './pages/AiAgents';
+import NotFound from './pages/NotFound';
 import { CHANNEL } from './lib/youtube';
 import { captureUtmSource } from './lib/payment';
 import './App.css';
@@ -126,7 +127,7 @@ function App() {
           <Route path="/teach" element={<Teach />} />
           <Route path="/teach/booked" element={<RedirectToTeach />} />
           <Route path="/review" element={<Review />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 

@@ -20,7 +20,7 @@ const Header: React.FC = () => {
   const { theme, toggle: toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const onHome = pathname === '/';
-  const onBookingFlow = pathname.startsWith('/teach');
+  const onBookingFlow = (pathname === '/teach' || pathname.startsWith('/teach/'));
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);

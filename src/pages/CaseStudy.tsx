@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Link, useParams, Navigate } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import NotFound from './NotFound';
 import { useReveals } from '../hooks/useReveals';
 import { titleFor } from '../lib/seo';
 import './CaseStudy.css';
@@ -120,7 +121,7 @@ const CaseStudy: React.FC = () => {
     if (study) document.title = titleFor(`/work/${study.slug}`);
   }, [study]);
 
-  if (!study) return <Navigate to="/" replace />;
+  if (!study) return <NotFound />;
 
   return (
     <article className="case" ref={ref}>

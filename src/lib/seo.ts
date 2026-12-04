@@ -203,6 +203,14 @@ export const ROUTE_META: RouteMeta[] = [
     // drive-by submissions the moderation queue exists to absorb.
     noindex: true,
   },
+  {
+    // Not a real page: dist/404.html, which Vercel serves for unmatched paths.
+    path: '/404',
+    out: '404.html',
+    title: 'Page not found | Rahul Bonala',
+    description: 'This page does not exist. Go to the home page of Rahul Bonala, product designer and developer.',
+    noindex: true,
+  },
 ];
 
 /** The AI agent projects listed on /work/ai-agents. Facts only, from each repo. */
