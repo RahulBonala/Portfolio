@@ -25,7 +25,14 @@ const entry = readdirSync(resolve(root, 'dist-ssr')).find(
 if (!entry) throw new Error('prerender: SSR entry not found in dist-ssr/');
 const { render, ROUTE_META: ROUTES, aiAgentsJsonLd } = await import(pathToFileURL(resolve(root, 'dist-ssr', entry)).href);
 
-const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8');
+// The main stylesheet is inlined into each page. As a <link> it was the only
+// render-blocking request and waited behind the fonts and scripts on a slow
+// mobile connection; inlined, first paint needs nothing but the HTML.
+// (The CSP already allows inline styles.)
+const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8').replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+  (_, href) => `<style>${readFileSync(resolve(root, 'dist' + href), 'utf8').replace(/<\/style/gi, '<\\/style')}</style>`
+);
 const marker = '<div id="root"></div>';
 if (!template.includes(marker)) {
   throw new Error('prerender: #root marker not found in dist/index.html');
