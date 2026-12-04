@@ -11,7 +11,7 @@ const Faq: React.FC = () => (
   <section id="faq" className="section faq" aria-labelledby="faq-title">
     <div className="container">
       <div className="sec-label">
-        <em>007</em> FAQ
+        <em>008</em> FAQ
       </div>
       <h2 id="faq-title" className="sec-title" data-reveal="up">
         Frequently asked questions

@@ -71,7 +71,7 @@ const YouTube: React.FC = () => {
     <section id="youtube" className="section yt" aria-labelledby="yt-title">
       <div className="container">
         <div className="sec-label">
-          <em>003</em> YouTube
+          <em>004</em> YouTube
         </div>
         <h2 id="yt-title" className="sec-title" data-reveal="up">
           I read the AI news<br />

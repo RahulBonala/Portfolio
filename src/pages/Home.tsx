@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Hero from '../components/Hero';
+import Research from '../components/Research';
 import About from '../components/About';
 import Work from '../components/Work';
 import YouTube from '../components/YouTube';
@@ -22,6 +23,7 @@ const Home: React.FC = () => {
   return (
     <div ref={ref}>
       <Hero />
+      <Research />
       <About />
       <Work />
       <YouTube />
