@@ -4,8 +4,8 @@ import { useTheme } from '../hooks/useTheme';
 import './Header.css';
 
 const NAV_LINKS = [
-  { id: 'research', label: 'Research', index: '01' },
-  { id: 'about', label: 'About', index: '02' },
+  { id: 'about', label: 'About', index: '01' },
+  { id: 'research', label: 'Research', index: '02' },
   { id: 'work', label: 'Work', index: '03' },
   { id: 'youtube', label: 'YouTube', index: '04' },
   { id: 'skills', label: 'Receipts', index: '05' },
@@ -73,7 +73,6 @@ const Header: React.FC = () => {
       <div className="header-bar">
         <Link to="/" className="header-mark" aria-label="Rahul Bonala, home">
           <span className="header-mark-name">Rahul Bonala</span>
-          <span className="header-mark-status" aria-hidden="true" />
         </Link>
 
         <nav className="header-nav" role="navigation" aria-label="Main navigation">

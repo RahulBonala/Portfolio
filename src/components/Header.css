@@ -55,14 +55,6 @@
   white-space: nowrap;
 }
 
-.header-mark-status {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-top: 5px;
-}
-
 /* ── Nav ────────────────────────────────────────────────────── */
 .header-nav ul {
   display: flex;

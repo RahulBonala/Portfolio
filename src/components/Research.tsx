@@ -15,7 +15,7 @@ const Research: React.FC = () => {
     <section id="research" className="section research" aria-labelledby="research-title">
       <div className="container">
         <div className="sec-label">
-          <em>001</em> Research
+          <em>002</em> Research
         </div>
         <h2 className="sec-title" id="research-title" data-reveal="up">Research</h2>
 

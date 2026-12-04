@@ -43,68 +43,91 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 5vh, 56px);
+  gap: clamp(32px, 6vh, 64px);
 }
 
+/* The photo stretches to the height of the text column, so its top edge sits on the
+   headline and its bottom edge on the buttons: one block, two aligned edges. */
 .hero-intro {
   display: grid;
-  grid-template-columns: clamp(150px, 18vw, 250px) 1fr;
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: clamp(200px, 21vw, 300px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(28px, 4.5vw, 72px);
 }
 
-.hero-photo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 747 / 900;
-  object-fit: cover;
+.hero-photo-frame {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--hairline-strong);
   background: var(--bg-panel);
+  min-height: 100%;
 }
 
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transform-origin: 50% 30%;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 4px;
+}
+
+/* The name is the headline; the role is a single, quieter line under it. */
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2rem, 5.2vw, 4.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
   text-transform: uppercase;
-  margin-bottom: clamp(16px, 2.5vh, 28px);
+  margin-bottom: clamp(18px, 3vh, 30px);
+}
+
+.hero-name {
+  display: block;
+  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-.hero-line {
+.hero-role-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em; /* keeps descenders inside the clip */
-}
-
-.hero-line-inner {
-  display: inline-block;
+  margin-top: 0.35em;
+  padding-bottom: 0.08em; /* keeps descenders inside the clip */
+  font-size: clamp(1.1rem, 2.15vw, 2rem);
 }
 
 .hero-role {
+  display: inline-block;
   color: var(--accent);
-  font-size: 0.62em;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
 }
 
 .hero-sub {
-  max-width: 600px;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-  line-height: 1.6;
+  max-width: 34em;
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.55;
   color: var(--ink-secondary);
-  margin-bottom: clamp(22px, 3.5vh, 36px);
 }
 
 /* One line on what's next, between the intro and the buttons. */
 .hero-research {
-  max-width: 600px;
-  margin-top: calc(-1 * clamp(10px, 2vh, 20px));
-  margin-bottom: clamp(22px, 3.5vh, 36px);
-  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-  line-height: 1.6;
+  max-width: 38em;
+  margin-top: 10px;
+  margin-bottom: clamp(24px, 4vh, 36px);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
   color: var(--ink);
 }
 
@@ -154,102 +177,26 @@
   background: var(--accent-faint);
 }
 
-/* ── Panels: proof and what I'm doing now ────────────────────── */
-.hero-panels {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  border-top: 1px solid var(--hairline);
-}
-
-.hero-panel {
-  padding: clamp(18px, 3vh, 28px) clamp(20px, 3vw, 36px) 0 0;
-}
-
-.hero-panel + .hero-panel {
-  border-left: 1px solid var(--hairline);
-  padding-left: clamp(20px, 3vw, 36px);
-}
-
-.hero-panel-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 12px;
-}
-
-.hero-proof,
-.hero-now {
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-.hero-proof-num {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.2em;
-  color: var(--ink);
-}
-
-.hero-now li {
-  color: var(--ink);
-}
-
-.hero-panel-link {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 6px 0;
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 3px;
-  transition: color var(--transition-fast);
-}
-
-.hero-panel-link:hover {
-  color: var(--accent);
-}
-
 /* ── Responsive ──────────────────────────────────────────────── */
-@media (max-width: 900px) {
-  .hero-panels {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-panel + .hero-panel {
-    border-left: none;
-    border-top: 1px solid var(--hairline);
-    padding-left: 0;
-    margin-top: clamp(18px, 3vh, 28px);
-  }
-}
-
 @media (max-width: 640px) {
   .hero-intro {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 22px;
   }
 
-  .hero-photo {
+  .hero-photo-frame {
     width: 104px;
+    height: 104px;
+    min-height: 0;
     border-radius: 50%;
-    aspect-ratio: 1;
-    object-position: 50% 20%;
   }
 
-  .hero-title {
-    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  .hero-name {
+    font-size: clamp(2.1rem, 10.5vw, 2.9rem);
   }
 
-  .hero-role {
-    font-size: 0.66em;
+  .hero-role-mask {
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
   }
 
   .hero-ctas > a {
@@ -258,5 +205,11 @@
 
   .hero-cta-primary {
     flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-primary:hover {
+    transform: none;
   }
 }

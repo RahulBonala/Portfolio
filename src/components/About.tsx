@@ -57,7 +57,7 @@ const About: React.FC = () => {
     <section id="about" className="section about">
       <div className="container">
         <div className="sec-label">
-          <em>002</em> About
+          <em>001</em> About
         </div>
 
         <h2 className="about-statement" data-reveal="up">

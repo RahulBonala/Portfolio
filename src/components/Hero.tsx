@@ -4,37 +4,34 @@ import photo280 from '../assets/profile-headshot-280.webp';
 import photo560 from '../assets/profile-headshot-560.webp';
 import './Hero.css';
 
-// The first screen is about me only: who I am, what I do, proof, and what I'm doing now.
-// The proof points and roles are quoted exactly; keep them word for word.
-const PROOF = [
-  { pre: '', num: '95%', post: ' CSAT in the post-launch survey across three regions' },
-  { pre: 'full maintenance cycle about ', num: '80%', post: ' faster' },
-  { pre: '', num: '70%', post: ' fewer support requests' },
-];
-
-const NOW = [
-  'Gintic.ai, AI Specialist, Product Designer and Developer (Apr 2026 to present)',
-  'Freelance Product Designer, FylFlix (WFYI Technology Pvt Ltd) (Oct 2026 to present)',
-];
+// The first screen is about me only: who I am, what I do, and where to go next.
+// The proof numbers and current roles live in About, directly below, so they aren't repeated here.
 
 const Hero: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // A short entrance once the preloader is done. The name is never animated, so it paints at once
-  // (it is the largest paint on the page). Reduced motion shows everything at once.
+  // One orchestrated entrance once the preloader is done:
+  // photo wipes up → role line rises out of its mask → copy and buttons follow.
+  // The name itself never animates: it is the largest paint on the page, so it shows at once.
+  // Reduced motion: everything is already in its final state in the markup, nothing runs.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
+      gsap.set('.hero-photo-frame', { clipPath: 'inset(100% 0% 0% 0%)' });
+      gsap.set('.hero-photo', { scale: 1.12 });
+      gsap.set('.hero-role', { yPercent: 105 });
+      gsap.set(['.hero-sub', '.hero-research', '.hero-ctas'], { opacity: 0, y: 12 });
+
       let played = false;
       const play = () => {
         if (played) return;
         played = true;
-        gsap
-          .timeline()
-          .fromTo('.hero-photo', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' })
-          .fromTo(['.hero-sub', '.hero-research', '.hero-ctas'], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.25)
-          .fromTo('.hero-panel', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.4);
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        tl.to('.hero-photo-frame', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1 }, 0)
+          .to('.hero-photo', { scale: 1, duration: 1.4 }, 0)
+          .to('.hero-role', { yPercent: 0, duration: 0.9 }, 0.15)
+          .to(['.hero-sub', '.hero-research', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.7, stagger: 0.07 }, 0.35);
       };
 
       let preloaded = false;
@@ -61,22 +58,24 @@ const Hero: React.FC = () => {
 
       <div className="container hero-content">
         <div className="hero-intro">
-          <img
-            className="hero-photo"
-            src={photo560}
-            srcSet={`${photo280} 280w, ${photo560} 560w`}
-            sizes="(max-width: 640px) 104px, 250px"
-            alt="Sri Sai Rahul Bonala"
-            width="747"
-            height="900"
-            decoding="async"
-            fetchPriority="high"
-          />
+          <div className="hero-photo-frame">
+            <img
+              className="hero-photo"
+              src={photo560}
+              srcSet={`${photo280} 280w, ${photo560} 560w`}
+              sizes="(max-width: 640px) 104px, 300px"
+              alt="Sri Sai Rahul Bonala"
+              width="747"
+              height="900"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </div>
 
           <div className="hero-text">
             <h1 className="hero-title">
-              <span className="hero-line"><span className="hero-line-inner">Sri Sai Rahul Bonala,</span></span>{' '}
-              <span className="hero-line"><span className="hero-line-inner hero-role">Product Designer and Developer.</span></span>
+              <span className="hero-name">Sri Sai Rahul Bonala,</span>{' '}
+              <span className="hero-role-mask"><span className="hero-role">Product Designer and Developer.</span></span>
             </h1>
 
             <p className="hero-sub">I design and ship B2B and AI products, from user research to production code.</p>
@@ -99,28 +98,6 @@ const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className="hero-panels">
-          <section className="hero-panel" aria-labelledby="hero-proof-h">
-            <h2 className="hero-panel-label" id="hero-proof-h">At Smiths Detection</h2>
-            <ul className="hero-proof">
-              {PROOF.map(({ pre, num, post }) => (
-                <li key={num}>
-                  {pre}<strong className="hero-proof-num">{num}</strong>{post}
-                </li>
-              ))}
-            </ul>
-            <a className="hero-panel-link" href="/work/smiths-detection#outcomes">How these were measured</a>
-          </section>
-
-          <section className="hero-panel" aria-labelledby="hero-now-h">
-            <h2 className="hero-panel-label" id="hero-now-h">Now</h2>
-            <ul className="hero-now">
-              {NOW.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </section>
-        </div>
       </div>
     </section>
   );
