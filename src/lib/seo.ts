@@ -23,7 +23,7 @@ export type FaqItem = {
 export const PORTFOLIO_FAQ: FaqItem[] = [
   {
     q: 'Who is Rahul Bonala?',
-    a: 'Rahul Bonala is a product designer and AI builder in Bengaluru who designs AI native products and writes the code that ships them.',
+    a: 'Rahul Bonala is a product designer and developer in Bengaluru who designs AI native products and writes the code that ships them.',
   },
   {
     q: 'What has Rahul Bonala built?',
@@ -90,7 +90,7 @@ const article = (path: string, headline: string, description: string) => ({
   isPartOf: { '@id': `${SITE}/#website` },
 });
 
-const HOME_TITLE = 'Rahul Bonala | Product Designer & AI Builder, Bengaluru';
+const HOME_TITLE = 'Rahul Bonala | Product Designer and Developer, Bengaluru';
 
 export const ROUTE_META: RouteMeta[] = [
   {
@@ -98,7 +98,7 @@ export const ROUTE_META: RouteMeta[] = [
     out: 'index.html',
     title: HOME_TITLE,
     description:
-      'Rahul Bonala is a product designer and AI builder in Bengaluru. See AI agent projects, product case studies and Zero to Live website sessions.',
+      'Sri Sai Rahul Bonala designs and ships B2B and AI products, from user research to production code. Case studies, AI agent projects and research.',
     ogType: 'profile',
     jsonLd: [
       {
@@ -106,7 +106,7 @@ export const ROUTE_META: RouteMeta[] = [
         '@type': 'ProfilePage',
         '@id': `${SITE}/#profile`,
         url: `${SITE}/`,
-        name: 'Rahul Bonala | Product Designer & AI Builder',
+        name: 'Rahul Bonala | Product Designer and Developer',
         mainEntity: PERSON,
         isPartOf: { '@id': `${SITE}/#website` },
       },

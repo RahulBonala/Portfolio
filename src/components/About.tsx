@@ -93,7 +93,7 @@ const About: React.FC = () => {
           <figure className="about-photo" data-reveal="scale">
             <img
               src={profileImg}
-              alt="Rahul Bonala, product designer and AI builder"
+              alt="Sri Sai Rahul Bonala, Product Designer and Developer"
               loading="lazy"
               decoding="async"
               width="374"
