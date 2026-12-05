@@ -70,7 +70,7 @@ function App() {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target as HTMLElement, { offset: -24 });
+      lenis.scrollTo(target as HTMLElement); // header offset comes from scroll-padding-top
     };
     document.addEventListener('click', onClick);
 
