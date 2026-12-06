@@ -10,8 +10,8 @@ const INTERESTS = [
 ];
 
 const CARETAKER_LINKS = [
-  { label: 'Visit live site', href: 'https://caretaker-seven.vercel.app' },
-  { label: 'View the code', href: 'https://github.com/RahulBonala/Caretaker' },
+  { label: 'Visit live site', href: 'https://caretaker-research.vercel.app' },
+  { label: 'View the code', href: 'https://github.com/RahulBonala/Caretaker_research' },
 ];
 
 const CARETAKER_STACK = ['Node.js', 'Express', 'Web Speech API', 'Vanilla JS'];
