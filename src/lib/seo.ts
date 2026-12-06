@@ -195,6 +195,110 @@ export const ROUTE_META: RouteMeta[] = [
     ],
   },
   {
+    path: '/about',
+    out: 'about/index.html',
+    title: 'About Rahul Bonala: Bio, Business and Official Profiles',
+    description:
+      'Rahul Bonala is a product designer and AI builder in Bengaluru at Gintic.ai, and founder of BestAnswersAI and Stepforge. Bio, business details, products and official profiles.',
+    ogType: 'profile',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        '@id': `${SITE}/about#page`,
+        url: `${SITE}/about`,
+        name: 'About Rahul Bonala',
+        mainEntity: PERSON,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-IN',
+      },
+    ],
+  },
+  {
+    path: '/legal/terms',
+    out: 'legal/terms/index.html',
+    title: 'Terms and Conditions | Rahul Bonala',
+    description:
+      'Terms for using rahulbonala.me and buying a Zero to Live session from Sri Sai Rahul Bonala, sole proprietor, Bengaluru.',
+    ogType: 'website',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${SITE}/legal/terms#page`,
+        url: `${SITE}/legal/terms`,
+        name: 'Terms and Conditions | Rahul Bonala',
+        description: 'Terms for using rahulbonala.me and buying a Zero to Live session from Sri Sai Rahul Bonala, sole proprietor, Bengaluru.',
+        publisher: PERSON,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-IN',
+      },
+    ],
+  },
+  {
+    path: '/legal/refunds',
+    out: 'legal/refunds/index.html',
+    title: 'Refund and Cancellation Policy | Rahul Bonala',
+    description:
+      'How refunds, cancellations and rescheduling work for Zero to Live sessions bought on rahulbonala.me.',
+    ogType: 'website',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${SITE}/legal/refunds#page`,
+        url: `${SITE}/legal/refunds`,
+        name: 'Refund and Cancellation Policy | Rahul Bonala',
+        description: 'How refunds, cancellations and rescheduling work for Zero to Live sessions bought on rahulbonala.me.',
+        publisher: PERSON,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-IN',
+      },
+    ],
+  },
+  {
+    path: '/legal/privacy',
+    out: 'legal/privacy/index.html',
+    title: 'Privacy Policy | Rahul Bonala',
+    description:
+      'What rahulbonala.me collects, why, which services process it, and how to see or delete your data.',
+    ogType: 'website',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${SITE}/legal/privacy#page`,
+        url: `${SITE}/legal/privacy`,
+        name: 'Privacy Policy | Rahul Bonala',
+        description: 'What rahulbonala.me collects, why, which services process it, and how to see or delete your data.',
+        publisher: PERSON,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-IN',
+      },
+    ],
+  },
+  {
+    path: '/legal/contact',
+    out: 'legal/contact/index.html',
+    title: 'Contact Us | Rahul Bonala',
+    description:
+      'Contact Sri Sai Rahul Bonala in Bengaluru about a purchase, a refund or your data.',
+    ogType: 'website',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        '@id': `${SITE}/legal/contact#page`,
+        url: `${SITE}/legal/contact`,
+        name: 'Contact Us | Rahul Bonala',
+        description: 'Contact Sri Sai Rahul Bonala in Bengaluru about a purchase, a refund or your data.',
+        publisher: PERSON,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-IN',
+      },
+    ],
+  },
+  {
     path: '/review',
     out: 'review/index.html',
     title: 'Leave a review | Zero to Live',

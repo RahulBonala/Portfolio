@@ -168,6 +168,11 @@ const Teach: React.FC = () => {
               Pay below and you’ll be taken straight to the scheduler to pick your time.
               Full refund if it didn’t help. The pitch is the work, not the price.
             </p>
+            <p className="teach-book-note">
+              Sold by Sri Sai Rahul Bonala (sole proprietor), Bengaluru. See the{' '}
+              <Link to="/legal/terms" className="about-inline-link">terms</Link> and the{' '}
+              <Link to="/legal/refunds" className="about-inline-link">refund and cancellation policy</Link>.
+            </p>
           </div>
           <BookingSteps stage="payment" />
         </section>
