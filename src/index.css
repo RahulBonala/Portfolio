@@ -107,6 +107,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* The one place the fixed header is accounted for when jumping to a section: the browser
+     and Lenis both read it. Don't add scroll-margin on sections or an offset in scrollTo
+     as well; they stack, and the section lands below the header with the previous one showing. */
   scroll-padding-top: var(--header-height);
   font-size: 16px;
 }
@@ -173,7 +176,6 @@ img {
 .section {
   position: relative;
   padding: clamp(52px, 8vh, 104px) 0;
-  scroll-margin-top: var(--header-height);
 }
 
 /* Mono label that opens every section — "001 / About" style */

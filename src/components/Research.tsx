@@ -52,8 +52,8 @@ const Research: React.FC = () => {
               <h3 className="research-card-title" id="research-caretaker">Caretaker</h3>
               <p className="research-card-tagline">A voice agent that calls people through their recovery.</p>
               <p className="research-card-question">
-                Can a voice call in a patient&apos;s own language help people take their medicine as
-                prescribed, without the system ever guessing that a dose was taken?
+                How do patient control and error recovery shape older adults&apos; trust in a voice agent
+                that calls about their medication?
               </p>
               <p className="research-card-story">
                 Studying why older adults trust, or stop trusting, a voice agent that calls about their
