@@ -17,6 +17,8 @@ import Review from './pages/Review';
 import StepforgeStudy from './pages/StepforgeStudy';
 import AiAgents from './pages/AiAgents';
 import NotFound from './pages/NotFound';
+import AboutPage from './pages/AboutPage';
+import Legal from './pages/Legal';
 import { CHANNEL } from './lib/youtube';
 import { captureUtmSource } from './lib/payment';
 import './App.css';
@@ -129,6 +131,8 @@ function App() {
           <Route path="/teach" element={<Teach />} />
           <Route path="/teach/booked" element={<RedirectToTeach />} />
           <Route path="/review" element={<Review />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/legal/:doc" element={<Legal />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
@@ -141,20 +145,36 @@ function App() {
           <p className="footer-name">Sri Sai Rahul Bonala</p>
           <p className="footer-role">Product Designer · Developer · Teacher</p>
           <div className="footer-links">
+            <Link to="/about">About</Link>
+            <span className="footer-dot" aria-hidden="true">·</span>
             <a href="https://www.linkedin.com/in/rahulbonala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <span className="footer-dot" aria-hidden="true">·</span>
             <a href="https://github.com/rahulbonala" target="_blank" rel="noopener noreferrer">GitHub</a>
             <span className="footer-dot" aria-hidden="true">·</span>
             <a href={CHANNEL.url} target="_blank" rel="noopener noreferrer">YouTube</a>
             <span className="footer-dot" aria-hidden="true">·</span>
+            <a href="https://www.instagram.com/rahul_bonala/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <span className="footer-dot" aria-hidden="true">·</span>
+            <a href="https://x.com/RahulBonala" target="_blank" rel="noopener noreferrer">X</a>
+            <span className="footer-dot" aria-hidden="true">·</span>
             <a href="mailto:rahulbonala06@gmail.com">Email</a>
             <span className="footer-dot" aria-hidden="true">·</span>
             <Link to="/teach">Live sessions</Link>
           </div>
+          {/* The business pages a payment gateway checks. See src/pages/Legal.tsx. */}
+          <nav className="footer-links footer-legal" aria-label="Policies">
+            <Link to="/legal/terms">Terms</Link>
+            <span className="footer-dot" aria-hidden="true">·</span>
+            <Link to="/legal/refunds">Refunds &amp; cancellations</Link>
+            <span className="footer-dot" aria-hidden="true">·</span>
+            <Link to="/legal/privacy">Privacy</Link>
+            <span className="footer-dot" aria-hidden="true">·</span>
+            <Link to="/legal/contact">Contact us</Link>
+          </nav>
           {/* Prerendered at build time, so a page built last year hydrates with a
               different year; the suppression lets the client's year win quietly. */}
           <p className="footer-copy" suppressHydrationWarning>
-            &copy; {new Date().getFullYear()} Sri Sai Rahul Bonala. All rights reserved.
+            &copy; {new Date().getFullYear()} Sri Sai Rahul Bonala (sole proprietor), Bengaluru, India. All rights reserved.
           </p>
         </div>
       </footer>
