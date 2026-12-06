@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -117,6 +118,7 @@ function App() {
       <RoboCompanion />
       <ScrollManager />
       <Header />
+      <SpeedInsights />
 
       <main id="main">
         <Routes>

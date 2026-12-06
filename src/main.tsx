@@ -1,9 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { injectSpeedInsights } from '@vercel/speed-insights'
 import './fonts.css'
 import './index.css'
 import App from './App.tsx'
+
+injectSpeedInsights()
 
 const root = document.getElementById('root')!
 const app = (
